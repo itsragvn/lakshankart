@@ -1,0 +1,1243 @@
+/* ==========================================================================
+   LAKSHAN KART - LUXURY INDIAN RETAIL & E-COMMERCE DESIGN SYSTEM
+   Inspired by ARRS Silks & Modern Indian Luxury Stores
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap');
+
+:root {
+  /* Royal Indian Palette */
+  --brand-maroon: #7a0c1e;        /* Rich Silk Saree Maroon */
+  --brand-maroon-dark: #580815;
+  --brand-maroon-light: #9e152d;
+  --brand-gold: #c59b27;          /* Traditional Temple Gold */
+  --brand-gold-light: #f7e7b4;
+  --brand-gold-dark: #9e7914;
+  --brand-navy: #0d1b2a;          /* Midnight Navy */
+  --brand-cream: #fdfbf7;         /* Silk Cream Background */
+  --brand-surface: #ffffff;
+  --text-dark: #1b1e23;
+  --text-secondary: #5a6578;
+  --text-muted: #8c98a9;
+  --border-light: #ece8e1;
+  --border-gold: rgba(197, 155, 39, 0.35);
+  
+  /* Elevation & Curves */
+  --shadow-subtle: 0 2px 10px rgba(13, 27, 42, 0.04);
+  --shadow-card: 0 4px 20px rgba(13, 27, 42, 0.07);
+  --shadow-hover: 0 12px 32px rgba(122, 12, 30, 0.14);
+  --shadow-gold: 0 4px 20px rgba(197, 155, 39, 0.25);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 50px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Global Typography & Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--brand-cream);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+/* ==========================================================================
+   1. LUXURY TOPBAR & ANNOUNCEMENT TICKER
+   ========================================================================== */
+.luxury-topbar {
+  background: #140306;
+  color: #e5d5b8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(197, 155, 39, 0.25);
+  padding: 6px 0;
+  position: relative;
+  z-index: 1040;
+}
+
+.topbar-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e5d5b8;
+  font-weight: 500;
+}
+
+.topbar-contact-item i {
+  color: var(--brand-gold);
+}
+
+.announcement-marquee-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.announcement-marquee {
+  display: inline-flex;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.announcement-badge-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+}
+
+.announcement-badge-item i {
+  color: var(--brand-gold);
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   2. SITE HEADER & SEARCH
+   ========================================================================== */
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(197, 155, 39, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.brand-insignia {
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  font-size: 1.9rem;
+  color: var(--brand-maroon);
+  letter-spacing: 1.5px;
+  line-height: 1;
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.brand-insignia .gold-span {
+  color: var(--brand-gold);
+}
+
+.brand-subtext {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-weight: 700;
+}
+
+/* Luxury Pill Search */
+.header-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+}
+
+.luxury-search-input {
+  width: 100%;
+  background: #fdfbf7;
+  border: 1.5px solid #dfd8cc;
+  border-radius: var(--radius-pill);
+  padding: 11px 50px 11px 22px;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  transition: var(--transition);
+}
+
+.luxury-search-input:focus {
+  background: #ffffff;
+  border-color: var(--brand-maroon);
+  box-shadow: 0 0 0 4px rgba(122, 12, 30, 0.1);
+  outline: none;
+}
+
+.luxury-search-btn {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-maroon) 0%, var(--brand-maroon-dark) 100%);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.luxury-search-btn:hover {
+  background: var(--brand-gold);
+  color: #fff;
+  transform: translateY(-50%) scale(1.05);
+}
+
+/* Search Autocomplete Box */
+.search-results-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-gold);
+  z-index: 1060;
+  overflow: hidden;
+}
+
+/* Header Action Icons */
+.header-action-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-navy);
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  transition: var(--transition);
+  position: relative;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-action-item:hover {
+  background: rgba(122, 12, 30, 0.06);
+  color: var(--brand-maroon);
+}
+
+.action-icon-wrap {
+  position: relative;
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.action-label-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.action-small-text {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.action-bold-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.badge-counter {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: var(--brand-maroon);
+  color: #ffffff;
+  font-size: 0.58rem;
+  font-weight: 800;
+  min-width: 17px;
+  height: 17px;
+  line-height: 17px;
+  border-radius: 50%;
+  text-align: center;
+  padding: 0 3px;
+  border: 2px solid #ffffff;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   3. MEGA NAVIGATION BAR (ARRS Silks Style)
+   ========================================================================== */
+.luxury-navbar {
+  background: var(--brand-maroon);
+  border-top: 1px solid rgba(197, 155, 39, 0.3);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.luxury-nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.luxury-nav-link {
+  display: inline-block;
+  color: #fcefe3 !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 13px 15px !important;
+  position: relative;
+  transition: var(--transition);
+}
+
+.luxury-nav-link:hover,
+.luxury-nav-link.active {
+  color: #ffffff !important;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.luxury-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 15px;
+  right: 15px;
+  height: 3px;
+  background: var(--brand-gold);
+  transform: scaleX(0);
+  transition: var(--transition);
+}
+
+.luxury-nav-link:hover::after,
+.luxury-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link-special-gold {
+  color: var(--brand-gold-light) !important;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   4. HERO SLIDER SECTION
+   ========================================================================== */
+.hero-slider-section {
+  position: relative;
+  background: #0f0407;
+  overflow: hidden;
+}
+
+.hero-slide-item {
+  min-height: 520px;
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hero-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(15, 3, 6, 0.92) 0%, rgba(20, 3, 6, 0.7) 50%, rgba(20, 3, 6, 0.2) 100%);
+}
+
+.hero-slide-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding: 40px 0;
+  text-align: left;
+}
+
+.hero-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(197, 155, 39, 0.18);
+  border: 1px solid var(--brand-gold);
+  color: var(--brand-gold-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 18px;
+}
+
+.hero-main-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.hero-subheading {
+  font-size: 1.08rem;
+  color: #eedcc4;
+  margin-bottom: 28px;
+  font-weight: 400;
+  line-height: 1.55;
+  max-width: 620px;
+}
+
+/* 5-Column Custom Grid for Curated Products */
+.row-cols-5-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.row-cols-5-grid > * {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+@media (min-width: 768px) {
+  .row-cols-5-grid > * {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+  }
+}
+
+@media (min-width: 992px) {
+  .row-cols-5-grid > * {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .row-cols-5-grid > * {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+}
+
+/* ==========================================================================
+   5. TRUST PILLARS / BENEFIT STRIP
+   ========================================================================== */
+.trust-pillars-section {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-light);
+  padding: 24px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.trust-pillar-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  transition: var(--transition);
+}
+
+.trust-pillar-card:hover {
+  transform: translateY(-3px);
+}
+
+.trust-icon-box {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(122, 12, 30, 0.08) 0%, rgba(197, 155, 39, 0.12) 100%);
+  color: var(--brand-maroon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  border: 1px solid rgba(197, 155, 39, 0.2);
+}
+
+.trust-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 2px;
+}
+
+.trust-desc {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. SECTION HEADINGS (Indian Luxury Ornamentation)
+   ========================================================================== */
+.luxury-section-header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.section-pretitle {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--brand-gold-dark);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section-main-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--brand-maroon-dark);
+  margin-bottom: 8px;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  width: 50px;
+  height: 1.5px;
+  background: var(--brand-gold);
+}
+
+.section-divider i {
+  color: var(--brand-gold);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   7. EXPLORE BY CATEGORY – GRID & CARDS
+   ========================================================================== */
+.explore-category-section {
+  background: linear-gradient(180deg, #ffffff 0%, #faf7f2 100%);
+}
+
+.explore-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .explore-cat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .explore-cat-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.explore-cat-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+}
+
+.explore-cat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 32px rgba(122, 12, 30, 0.12);
+  border-color: var(--brand-gold);
+}
+
+.explore-cat-img-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 90%;
+  overflow: hidden;
+  background: #0d1b2a;
+}
+
+.explore-cat-img-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease;
+}
+
+.explore-cat-card:hover .explore-cat-img-wrap img {
+  transform: scale(1.1);
+  filter: brightness(1.08);
+}
+
+.explore-cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+.explore-cat-card:hover .explore-cat-overlay {
+  opacity: 0.7;
+}
+
+.explore-cat-count {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  z-index: 2;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.explore-cat-info {
+  padding: 14px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+}
+
+.explore-cat-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.explore-cat-cta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--brand-maroon);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transition: gap 0.3s ease;
+}
+
+.explore-cat-card:hover .explore-cat-cta {
+  gap: 6px;
+  color: var(--brand-maroon-dark);
+}
+
+.explore-cat-cta i {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.explore-cat-card:hover .explore-cat-cta i {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   8. PROMOTIONAL MULTI-GRID TILES (2-Col & 3-Col)
+   ========================================================================== */
+.promo-banner-tile {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  padding: 28px;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.promo-banner-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.promo-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(13, 27, 42, 0.9) 0%, rgba(13, 27, 42, 0.4) 60%, rgba(13, 27, 42, 0.1) 100%);
+  transition: var(--transition);
+}
+
+.promo-banner-tile:hover .promo-tile-overlay {
+  background: linear-gradient(0deg, rgba(122, 12, 30, 0.92) 0%, rgba(122, 12, 30, 0.45) 60%, rgba(122, 12, 30, 0.15) 100%);
+}
+
+.promo-tile-content {
+  position: relative;
+  z-index: 2;
+}
+
+.promo-tile-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--brand-gold-light);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.promo-tile-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   9. PRODUCT CARDS & SHOWCASE
+   ========================================================================== */
+.product-luxury-card,
+.product-card {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.product-luxury-card:hover,
+.product-card:hover {
+  border-color: rgba(197, 155, 39, 0.5);
+  box-shadow: 0 12px 28px rgba(122, 12, 30, 0.1);
+  transform: translateY(-6px);
+}
+
+.prod-media-wrapper,
+.product-thumb-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 115%;
+  background: #faf8f5;
+  overflow: hidden;
+}
+
+.prod-media-wrapper img,
+.product-thumb-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-luxury-card:hover .prod-media-wrapper img,
+.product-card:hover .product-thumb-wrap img {
+  transform: scale(1.08);
+}
+
+.badge-discount-pill,
+.badge-discount {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--brand-maroon);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 4px;
+  z-index: 3;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.badge-feature-pill {
+  position: absolute;
+  top: 40px;
+  left: 12px;
+  background: var(--brand-navy);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  z-index: 3;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Card Floating Action Buttons (Top Right) */
+.prod-floating-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 5;
+  opacity: 0.95;
+  transform: translateY(0);
+  transition: var(--transition);
+}
+
+.product-luxury-card:hover .prod-floating-actions,
+.product-card:hover .prod-floating-actions {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.btn-float-action {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--brand-navy);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-float-action:hover {
+  background: var(--brand-maroon);
+  color: #ffffff;
+  border-color: var(--brand-maroon);
+  transform: scale(1.12);
+  box-shadow: 0 6px 14px rgba(122, 12, 30, 0.3);
+}
+
+.btn-float-action.active {
+  color: #dc2626;
+  background: #ffffff;
+}
+
+.prod-details-body,
+.product-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  background: #ffffff;
+}
+
+.prod-category-tag,
+.product-category-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--brand-gold-dark);
+  margin-bottom: 5px;
+}
+
+.prod-title-link,
+.product-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+  line-height: 1.35;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 2.7em;
+  text-decoration: none;
+}
+
+.prod-title-link:hover,
+.product-title:hover {
+  color: var(--brand-maroon);
+}
+
+.prod-rating-stars {
+  font-size: 0.76rem;
+  color: #f59e0b;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.prod-rating-stars .count-label {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  margin-left: 4px;
+}
+
+.prod-pricing-row,
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+
+.price-sale,
+.sale-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--brand-maroon);
+}
+
+.price-regular,
+.regular-price {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.btn-cart-luxury,
+.btn-add-cart {
+  width: 100%;
+  background: #fdfbf7;
+  color: var(--brand-maroon);
+  border: 1.5px solid var(--brand-maroon);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cart-luxury:hover,
+.btn-add-cart:hover {
+  background: var(--brand-maroon);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(122, 12, 30, 0.28);
+}
+
+/* Custom Checkbox and Sidebar Filters Styling */
+.form-check-input:checked {
+  background-color: var(--brand-maroon);
+  border-color: var(--brand-maroon);
+}
+
+.form-check-input:focus {
+  border-color: var(--brand-gold);
+  box-shadow: 0 0 0 0.25rem rgba(197, 155, 39, 0.25);
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--brand-maroon);
+}
+
+.form-range::-webkit-slider-thumb:active {
+  background-color: var(--brand-maroon-dark);
+}
+
+/* ==========================================================================
+   10. BUTTONS & CONTROLS
+   ========================================================================== */
+.btn-lakshan-primary {
+  background: linear-gradient(135deg, var(--brand-maroon) 0%, var(--brand-maroon-dark) 100%);
+  color: #ffffff !important;
+  border: 1px solid var(--brand-maroon-dark);
+  font-weight: 700;
+  padding: 11px 26px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(122, 12, 30, 0.2);
+}
+
+.btn-lakshan-primary:hover {
+  background: linear-gradient(135deg, var(--brand-maroon-light) 0%, var(--brand-maroon) 100%);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(122, 12, 30, 0.3);
+}
+
+.btn-lakshan-gold {
+  background: linear-gradient(135deg, #d4af37 0%, var(--brand-gold-dark) 100%);
+  color: #ffffff !important;
+  border: none;
+  font-weight: 700;
+  padding: 11px 26px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-lakshan-gold:hover {
+  background: linear-gradient(135deg, #e5c158 0%, #b08719 100%);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.btn-lakshan-outline {
+  background: transparent;
+  color: var(--brand-maroon);
+  border: 1.5px solid var(--brand-maroon);
+  font-weight: 700;
+  padding: 9px 22px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.btn-lakshan-outline:hover {
+  background: var(--brand-maroon);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   11. PROMO SPECIAL OFFER STRIP (ARRS Festive Special)
+   ========================================================================== */
+.festive-deal-section {
+  background: linear-gradient(135deg, #1b0408 0%, #430c16 50%, #1b0408 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0;
+  border-top: 2px solid var(--brand-gold);
+  border-bottom: 2px solid var(--brand-gold);
+}
+
+.festive-coupon-box {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px dashed var(--brand-gold);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+  backdrop-filter: blur(5px);
+}
+
+.festive-code-pill {
+  background: var(--brand-gold);
+  color: #140306;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 8px 24px;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  margin: 10px 0;
+  box-shadow: 0 4px 15px rgba(197, 155, 39, 0.35);
+}
+
+/* ==========================================================================
+   12. HERITAGE & QUALITY PROMISE STRIP
+   ========================================================================== */
+.heritage-story-section {
+  background: #ffffff;
+  padding: 60px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.heritage-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: #fdfbf7;
+  border: 1px solid var(--border-light);
+  height: 100%;
+  text-align: center;
+}
+
+.heritage-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(122, 12, 30, 0.08);
+  color: var(--brand-maroon);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  border: 1px solid var(--border-gold);
+}
+
+/* ==========================================================================
+   13. VIP NEWSLETTER CLUB
+   ========================================================================== */
+.newsletter-luxury-section {
+  background: #0d1b2a;
+  color: #ffffff;
+  padding: 50px 0;
+  position: relative;
+}
+
+.newsletter-box-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   14. LUXURY INDIAN FOOTER
+   ========================================================================== */
+.site-footer {
+  background: #0d1b2a;
+  color: #c0ccdc;
+  padding-top: 60px;
+  padding-bottom: 24px;
+  font-size: 0.88rem;
+  border-top: 3px solid var(--brand-maroon);
+}
+
+.footer-heading {
+  font-family: 'Playfair Display', serif;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 36px;
+  height: 2px;
+  background: var(--brand-gold);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #9fb0c6;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--brand-gold-light);
+  padding-left: 6px;
+}
+
+.footer-bottom {
+  margin-top: 45px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  color: #7d8ea5;
+}
+
+/* ==========================================================================
+   15. FLOATING WHATSAPP BUTTON
+   ========================================================================== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25d366;
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+  z-index: 1020;
+  transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+  background-color: #1ebc59;
+  color: #fff;
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .hero-main-heading { font-size: 2.2rem; }
+  .hero-slide-item { min-height: 420px; }
+  .brand-insignia { font-size: 1.5rem; }
+  .luxury-navbar { display: none; }
+}
+
+@media (max-width: 575.98px) {
+  .hero-main-heading { font-size: 1.7rem; }
+  .hero-subheading { font-size: 0.95rem; }
+  .section-main-title { font-size: 1.6rem; }
+  .category-thumb-wrapper { height: 160px; }
+  .prod-media-wrapper { padding-top: 110%; }
+  .prod-title-link { font-size: 0.88rem; height: 2.5em; }
+  .price-sale { font-size: 1.05rem; }
+  .whatsapp-float span { display: none; }
+  .whatsapp-float { width: 50px; height: 50px; padding: 0; justify-content: center; bottom: 18px; right: 18px; }
+}

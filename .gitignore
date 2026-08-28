@@ -1,0 +1,10 @@
+# Lakshan Kart - Ignore unnecessary files
+.env
+*.log
+/node_modules/
+/.idea/
+/.vscode/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store

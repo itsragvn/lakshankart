@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /config/
+Disallow: /ajax/
+Allow: /
+
+Sitemap: http://localhost/lakshan-kart-design-2/sitemap.xml

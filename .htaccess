@@ -1,0 +1,24 @@
+# ==============================================================================
+# LAKSHAN KART - APACHE REWRITE & SECURITY RULES
+# ==============================================================================
+
+Options -Indexes
+RewriteEngine On
+
+# Prevent Directory Browsing
+Options -Indexes
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Handle SEO Friendly Product URLs: /product/polo-shirt-slug/
+RewriteRule ^product/([a-zA-Z0-9_-]+)/?$ product.php?slug=$1 [L,QSA]
+
+# Error Documents
+ErrorDocument 404 /404.php
+ErrorDocument 500 /500.php
